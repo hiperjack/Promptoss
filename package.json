@@ -1,0 +1,79 @@
+{
+  "name": "promptoss",
+  "displayName": "Promptoss",
+  "description": "Multi-line input panel for AI coding CLIs (Claude Code, Codex) - type comfortably and send to terminal",
+  "version": "0.1.0",
+  "publisher": "masa",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/promptoss"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "promptoss",
+          "title": "Promptoss",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "promptoss": [
+        {
+          "type": "webview",
+          "id": "promptoss.panel",
+          "name": "Input"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "promptoss.focus",
+        "title": "Promptoss: Focus Input"
+      },
+      {
+        "command": "promptoss.send",
+        "title": "Promptoss: Send to Terminal"
+      },
+      {
+        "command": "promptoss.toggleMode",
+        "title": "Promptoss: Toggle Plan/Code Mode"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "promptoss.focus",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
+      }
+    ],
+    "configuration": {
+      "title": "Promptoss",
+      "properties": {
+        "promptoss.sendMode": {
+          "type": "string",
+          "default": "execute",
+          "enum": ["execute", "inputOnly"],
+          "enumDescriptions": [
+            "Send and execute (press Enter after pasting)",
+            "Input only (paste into prompt without pressing Enter)"
+          ],
+          "description": "Whether to execute the prompt after sending, or just paste it into the terminal input"
+        },
+        "promptoss.defaultTarget": {
+          "type": "string",
+          "default": "claude",
+          "enum": ["claude", "codex"],
+          "description": "Default CLI target to send prompts to"
+        }
+      }
+    }
+  }
+}
